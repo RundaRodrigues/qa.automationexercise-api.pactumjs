@@ -1,0 +1,29 @@
+{
+  "name": "qa.automationexercise-api.pactumjs.git",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha \"test/suites/**/*.spec.js\" --timeout 30000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=report,quiet=true,overwrite=true,html=false,json=true",
+    "report:merge": "mochawesome-merge reports/*.json > reports/merged.json",
+    "report:html": "marge reports/merged.json -f report -o reports",
+    "test:ci": "npm run test && npm run report:merge && npm run report:html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "joi": "^18.0.2",
+    "pactum": "^3.9.0"
+  },
+  "devDependencies": {
+    "chai": "^6.2.2",
+    "eslint": "^9.39.2",
+    "mocha": "^11.7.5",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.0",
+    "mochawesome-report-generator": "^6.3.2"
+  }
+}
